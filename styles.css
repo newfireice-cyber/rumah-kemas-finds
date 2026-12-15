@@ -148,6 +148,30 @@ main {
   -webkit-tap-highlight-color: transparent;
 }
 
+.links a.has-thumb {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.65rem 0.95rem 0.65rem 0.65rem;
+}
+
+.thumb {
+  width: 4.75rem;
+  height: 4.75rem;
+  flex: none;
+  border-radius: 0.8rem;
+  object-fit: cover;
+  background: #efe8dc;
+}
+
+.card-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
 .links a:hover {
   border-color: #cbb89f;
 }
