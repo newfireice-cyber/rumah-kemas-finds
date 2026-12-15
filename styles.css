@@ -41,6 +41,35 @@ body {
     max(1rem, env(safe-area-inset-left));
 }
 
+.hero-banner {
+  position: relative;
+  margin: 0 0 calc(2.75rem + 0.95rem);
+}
+
+.cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 675;
+  border-radius: 1.25rem;
+  object-fit: cover;
+  background: #e7e1d6;
+}
+
+.logo {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 5.5rem;
+  height: 5.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  transform: translateY(50%);
+  background: #f6f1e8;
+  border: 3px solid var(--card);
+  box-shadow: 0 8px 20px rgba(42, 36, 28, 0.14);
+}
+
 .hero h1 {
   margin: 0.2rem 0 0.4rem;
   font-size: 1.85rem;
