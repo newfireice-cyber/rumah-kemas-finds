@@ -5,8 +5,8 @@
   const searchInputs = Array.from(document.querySelectorAll("[data-search-form] input[type='search']"));
   const countEl = document.getElementById("result-count");
   const emptyEl = document.getElementById("empty-state");
-  const form = document.getElementById("lead-form");
   const statusEl = document.getElementById("form-status");
+  const joinLinks = Array.from(document.querySelectorAll(".js-telegram-join"));
 
   let activeFilter = "semua";
   let query = "";
@@ -72,65 +72,30 @@
     });
   });
 
-  function digits(value) {
-    return (value || "").replace(/\D/g, "");
+  function telegramChannelUrl() {
+    const raw = (config.telegramChannel || "").trim();
+    if (!raw) return "";
+    if (/^https?:\/\/(t\.me|telegram\.me)\//i.test(raw)) return raw;
+    return "https://t.me/" + raw.replace(/^@/, "").replace(/^\/+/, "");
   }
 
-  function ownerWhatsApp() {
-    return digits(config.whatsapp);
-  }
-
-  function ownerTelegram() {
-    return (config.telegram || "").replace(/^@/, "").trim();
-  }
-
-  form.addEventListener("submit", function (event) {
-    event.preventDefault();
-    const name = form.name.value.trim();
-    const phone = form.phone.value.trim();
-    if (!name || digits(phone).length < 8) {
-      statusEl.textContent = "Sila isi nama dan nombor WhatsApp yang sah.";
-      statusEl.dataset.state = "error";
-      return;
+  const channelUrl = telegramChannelUrl();
+  joinLinks.forEach(function (link) {
+    if (channelUrl) {
+      link.href = channelUrl;
+      link.target = "_blank";
+      link.rel = "noopener";
+    } else {
+      link.href = "#daftar";
+      link.removeAttribute("target");
+      link.addEventListener("click", function (event) {
+        if (!statusEl) return;
+        event.preventDefault();
+        document.getElementById("daftar").scrollIntoView({ behavior: "smooth", block: "start" });
+        statusEl.textContent = "Channel Telegram akan dibuka di sini.";
+        statusEl.dataset.state = "error";
+      });
     }
-
-    const message =
-      (config.weeklyMessage || "Hai, saya nak daftar deal mingguan.") +
-      " Nama: " +
-      name +
-      ". WhatsApp: " +
-      phone +
-      ".";
-
-    const wa = ownerWhatsApp();
-    const tg = ownerTelegram();
-
-    if (wa) {
-      statusEl.textContent = "Membuka WhatsApp untuk lengkapkan pendaftaran…";
-      statusEl.dataset.state = "ok";
-      window.open("https://wa.me/" + wa + "?text=" + encodeURIComponent(message), "_blank", "noopener");
-      return;
-    }
-
-    if (tg) {
-      statusEl.textContent = "Membuka Telegram untuk lengkapkan pendaftaran…";
-      statusEl.dataset.state = "ok";
-      window.open("https://t.me/" + tg, "_blank", "noopener");
-      return;
-    }
-
-    try {
-      const leads = JSON.parse(localStorage.getItem("rkf-leads") || "[]");
-      leads.push({ name: name, phone: phone, at: new Date().toISOString() });
-      localStorage.setItem("rkf-leads", JSON.stringify(leads));
-    } catch (err) {
-      /* Private mode can block storage; the confirmation still stands. */
-    }
-
-    statusEl.textContent =
-      "Terima kasih, " + name + ". Pendaftaran direkod pada peranti ini. Kami akan sambungkan WhatsApp tidak lama lagi.";
-    statusEl.dataset.state = "ok";
-    form.reset();
   });
 
   applyFilters();

@@ -2,11 +2,8 @@
 
 Static GitHub Pages site for weekly home and kitchen deals.
 
-## Weekly lead signup
+## Telegram channel
 
-Edit `config.js` and set either:
+Edit `config.js` and set `telegramChannel` to the channel username without `@`, or to the full `https://t.me/...` link.
 
-- `whatsapp`: owner number in international format, digits only, e.g. `60123456789`
-- `telegram`: channel or username without `@`
-
-When a visitor submits the form, the page opens WhatsApp or Telegram with their name and number. If both values are empty, the signup is stored only on that visitor's device until a contact channel is added.
+The Join Telegram buttons then open that channel so visitors can subscribe for weekly deals.

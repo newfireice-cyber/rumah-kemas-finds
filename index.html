@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Rumah Kemas Finds — Deal rumah, dapur dan mingguan</title>
-  <meta name="description" content="Cari deal rumah dan dapur, atau daftar untuk senarai deal mingguan dari Rumah Kemas Finds. Halaman ini mengandungi pautan affiliate.">
+  <meta name="description" content="Cari deal rumah dan dapur, atau join channel Telegram Rumah Kemas Finds untuk deal mingguan. Halaman ini mengandungi pautan affiliate.">
   <meta name="theme-color" content="#f3eee6">
   <meta property="og:title" content="Rumah Kemas Finds">
-  <meta property="og:description" content="Deal terpilih untuk rumah yang lebih kemas, plus senarai deal mingguan.">
+  <meta property="og:description" content="Deal terpilih untuk rumah yang lebih kemas. Join channel Telegram untuk deal mingguan.">
   <meta property="og:image" content="https://newfireice-cyber.github.io/rumah-kemas-finds/images/cover.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
@@ -28,7 +28,7 @@
         <label class="sr-only" for="q-top">Cari deal</label>
         <input id="q-top" name="q" type="search" placeholder="Cari rak, vakum, charger…" autocomplete="off">
       </form>
-      <a class="btn btn-primary top-cta" href="#daftar">Deal mingguan</a>
+      <a class="btn btn-primary top-cta js-telegram-join" href="#daftar">Join Telegram</a>
     </div>
   </header>
 
@@ -40,38 +40,30 @@
       </div>
       <p class="eyebrow">Home &amp; kitchen finds</p>
       <h1>Deal kemas untuk rumah, dihantar setiap minggu</h1>
-      <p class="lede">Cari produk dapur, rumah, gadget dan kereta. Atau daftar supaya senarai deal terbaru sampai kepada anda.</p>
+      <p class="lede">Cari produk dapur, rumah, gadget dan kereta. Atau join channel Telegram untuk deal mingguan.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#daftar">Dapatkan deal mingguan</a>
+        <a class="btn btn-primary js-telegram-join" href="#daftar">Join channel Telegram</a>
         <a class="btn btn-ghost" href="#deal">Lihat semua deal</a>
       </div>
       <ul class="proof">
         <li><strong>104</strong> deal Shopee</li>
         <li><strong>4</strong> pilihan TikTok Shop</li>
-        <li><strong>Mingguan</strong> senarai terbaru</li>
+        <li><strong>Telegram</strong> deal mingguan</li>
       </ul>
       <p class="disclosure">Halaman ini mengandungi pautan affiliate. Kami mungkin menerima komisen tanpa kos tambahan kepada anda.</p>
     </section>
 
     <section class="signup" id="daftar" aria-labelledby="daftar-title">
       <div class="signup-copy">
-        <p class="eyebrow">Senarai mingguan</p>
-        <h2 id="daftar-title">Daftar untuk deal minggu ini</h2>
-        <p>Tinggalkan nama dan nombor WhatsApp. Kami akan hantar senarai deal terpilih, tanpa spam.</p>
+        <p class="eyebrow">Channel Telegram</p>
+        <h2 id="daftar-title">Join channel untuk deal minggu ini</h2>
+        <p>Deal terpilih dihantar dalam channel Telegram. Join sekali, kemudian terima senarai terbaru di situ.</p>
       </div>
-      <form class="signup-form" id="lead-form" novalidate>
-        <label>
-          Nama
-          <input type="text" name="name" autocomplete="name" required maxlength="80" placeholder="Nama anda">
-        </label>
-        <label>
-          Nombor WhatsApp
-          <input type="tel" name="phone" autocomplete="tel" required inputmode="tel" maxlength="20" placeholder="01x-xxx xxxx">
-        </label>
-        <button class="btn btn-primary" type="submit">Hantar pendaftaran</button>
+      <div class="signup-join">
+        <a class="btn btn-primary js-telegram-join" id="telegram-join" href="#daftar">Join channel Telegram</a>
         <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-        <p class="form-note">Dengan mendaftar, anda bersetuju dihubungi tentang deal Rumah Kemas Finds. Tiada bayaran.</p>
-      </form>
+        <p class="form-note">Percuma. Buka Telegram, tekan Join, dan deal mingguan akan masuk ke channel.</p>
+      </div>
     </section>
 
     <main>
@@ -1660,7 +1652,7 @@
     </footer>
   </div>
 
-  <a class="sticky-cta" href="#daftar">Dapatkan deal mingguan</a>
+  <a class="sticky-cta js-telegram-join" href="#daftar">Join channel Telegram</a>
 
   <script src="config.js"></script>
   <script src="app.js"></script>
