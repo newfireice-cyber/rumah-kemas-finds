@@ -1,5 +1,4 @@
-/* Isi username channel Telegram tanpa @, contoh: rumahkemasfinds
-   atau pautan penuh https://t.me/rumahkemasfinds */
+/* Channel Telegram: username tanpa @, atau /portmurahmy, atau pautan penuh. */
 window.RKF_CONFIG = {
-  telegramChannel: "",
+  telegramChannel: "portmurahmy",
 };
