@@ -168,7 +168,8 @@ body {
 .signup,
 #deal,
 #tawaran-lain,
-#kewangan {
+#kewangan,
+#produk-servis {
   scroll-margin-top: calc(var(--topbar) + 0.75rem);
 }
 
@@ -477,6 +478,29 @@ main > section,
   font-weight: 700;
 }
 
+.offer-card {
+  cursor: default;
+}
+
+.offer-card:active {
+  background: var(--card);
+}
+
+.offer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.45rem;
+}
+
+.offer-actions .btn {
+  flex: 1 1 11rem;
+  min-height: 2.6rem;
+  padding: 0.55rem 0.9rem;
+  font-size: 0.92rem;
+  text-align: center;
+}
+
 .empty {
   margin: 0.5rem 0 0;
   padding: 1rem;
@@ -542,6 +566,10 @@ footer {
 
   .deal-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .offer-featured {
+    grid-column: 1 / -1;
   }
 }
 
